@@ -1,11 +1,11 @@
-<p align="center">
-  <img src="FabricOps_250.png" alt="FabricOps Logo">
+<p align="left">
+  <img src="docs/FabricOps_250.png" alt="FabricOps Logo">
 </p>
 
-# FabricOps - The Microsoft Fabric DevOps Automation Platform
+# DevOps Automation Framework built for Microsoft Fabric
 A comprehensive Microsoft Fabric automation platform demonstrating enterprise-grade DevOps practices, infrastructure as code (IaC), CI/CD workflows, and modern ways-of-working for data platform delivery.
 
-## Overview
+## 0verview
 FabricOps is a production-ready automation framework designed to showcase best practices for Microsoft Fabric workspace management, solution delivery, and collaborative development workflows. This platform serves as both a demonstration tool for community conferences and events, and a boilerplate reference for enterprise Fabric implementations.
 
 The solution represents a realistic enterprise scenario with:
@@ -17,9 +17,9 @@ The solution represents a realistic enterprise scenario with:
 
 It includes fully automated pipelines that support modern ways of working, validation, and deployment across environments while maintaining workspace synchronization and orchestrating complex cross-workspace deployments.
 
-## Preparing the automation kitchen
+## 1. Setup the DevOps Automation Framework
 
-### Capabilities
+### 1.1 Capabilities & Strategies
 
 #### Infrastructure as Code (IaC)
 - **Automated Fabric workspace setup and teardown**
@@ -27,17 +27,30 @@ It includes fully automated pipelines that support modern ways of working, valid
 - **Capacity management and optimization**
 - **Resource lifecycle automation**
 
-#### Integration & Deployment Strategies (CI/CD)
-- **Multi-stage release pipelines** (dev → test → prod)
+#### Integration & Deployment as Code (CI/CD)
 - **Single-stage deployment** for targeted releases
-- **Octopus deployment patterns** for selective feature promotion
+- **Multi-stage release pipelines** (dev → test → prod)
 - **Feature workspace automation** for isolated development
+- **Octopus deployment patterns** for selective feature promotion
 
 ##### Quality & Validation (CI)
 - **Pull request validation workflows**
 - **Quality gates and approval processes**
 - **Automated semantic model testing**
 - **Best Practice Analyzer (BPA) rule validation**
+  - Enterprise-grade validation rules for semantic models
+- **Tabular Editor** 
+  - BPA rule validation during build processes
+  - TMDL format conversion and management
+  - Semantic model optimization and testing
+ 
+###### Optional: Build Validation and Branch Policies
+
+It is strongly recommended to protect the `main` branch using branch policies.
+
+###### Recommended Settings
+- Minimum number of required approvers
+- Optional requirement for linked work items
 
 ##### Collaboration & Ways-of-Working (CD)
 - **Git integration with workspace source control**
@@ -45,47 +58,53 @@ It includes fully automated pipelines that support modern ways of working, valid
 - **Automated workspace synchronization**
 - **Cross-workspace reference management**
 
-### Tools and Technologies
+###### Deployment Options
 
-#### Authentication & Security
-- **Service Principal authentication** - Secure API access patterns
-- **Environment-specific credentials** - Isolated security contexts
-- **Token management** - Automated credential refresh and rotation
+FabricOps provides multiple deployment strategies:
 
-#### Core Automation Stack
+#### Single-Stage Deployment for targeted releases
+- **Targeted environment deployment**
+- **Runtime environment selection**
+- **Quick hotfix capabilities**
+
+#### Multi-Stage Deployment for isolated develope
+- **Automated progression** through environments
+- **Quality gates** between stages
+
+#### Feature Workspace Deployment
+
+#### Octopus Deployment for selective feature promotion
+- **Selective feature promotion**
+- **Branch-based deployment decisions**
+- **Advanced release orchestration**
+
+### 1.3 Platforms Required
+
+#### Development & Testing Platform
 - **Azure DevOps / GitHub** - CI/CD pipeline orchestration and source control
-- **Python automation framework** - Custom scripts for Fabric operations and orchestration
-- **fabric-cicd library** - Primary deployment and management tool for Fabric items
-- **Fabric CLI integration** - Native Fabric command-line operations
-
-#### Validation & Quality
-- **Tabular Editor** 
-  - BPA rule validation during build processes
-  - TMDL format conversion and management
-  - Semantic model optimization and testing
-- **Custom BPA Rules** - Enterprise-grade validation rules for semantic models
-
-
-### Environment & Repository
-
-#### Microsoft Fabric Requirements
-- **Microsoft Fabric capacity** (trial, F64, or higher paid SKU)
-- **Fabric workspace administrator permissions**
-- **Power BI Premium or Fabric capacity allocation**
-
-#### Development Platform
 - **Azure DevOps** or **GitHub** account with permissions to create:
   - Projects and repositories
   - Service connections and secrets
   - Pipeline definitions and workflows
+    
+#### Data Platform
+- **Microsoft Fabric capacity** (trial, F64, or higher paid SKU)
+- **Fabric workspace administrator permissions**
+- **Power BI Premium or Fabric capacity allocation**
 
-#### Service Principal Setup
+#### Authentication & Security Platform (IAM)
+- **Service Principal authentication** - Secure API access patterns
+- **Environment-specific credentials** - Isolated security contexts
+- **Token management** - Automated credential refresh and rotation
 - **Azure AD/Entra ID Service Principal** with:
   - Access to Fabric REST APIs ([configuration guide](https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-developer))
   - Appropriate Fabric workspace permissions
   - Project Administrator role (Azure DevOps) or equivalent GitHub permissions
 
-#### Fabric CLI Version Requirement
+#### Automation Platform
+- **Python automation framework** - Custom scripts for Fabric operations and orchestration
+- **fabric-cicd library** - Primary deployment and management tool for Fabric items
+- **Fabric CLI** - Native Fabric command-line operations
 **Fabric CLI version 1.0.0+ is required**
 
 Version 1.0.0 introduced the `-f`/`--force` flag in the `get` command to suppress warnings on sensitivity labels. The release notes state:
@@ -93,7 +112,7 @@ Version 1.0.0 introduced the `-f`/`--force` flag in the `get` command to suppres
 
 Versions <1.0.0 do not support the `-f` switch and will cause automation scripts to fail.
 
-### Project Structure
+### 1.4 Project Structure
 
 ```
 ├── .azure-pipelines/             # Azure DevOps pipeline definitions
@@ -101,16 +120,17 @@ Versions <1.0.0 do not support the `-f` switch and will cause automation scripts
 ├── automation/                   # Automation scripts and configuration
 │   ├── credentials/              # Credential templates and configuration
 │   ├── resources/                # Environment definitions and parameters
-│   │   ├── BPARules.json         # Custom Best Practice Analyzer rules
+│   │   ├── validation/           # Custom Best Practice Analyzer rules
+|   |   |── deployment/
 │   │   ├── environments/         # Environment-specific configurations
 │   │   └── parameters/           # Deployment parameters and bindings
 │   └── scripts/                  # Core automation scripts
-│       ├── fabric_setup.py       # Infrastructure setup/teardown
-│       ├── fabric_release.py     # Solution deployment
-│       ├── fabric_feature_*      # Feature management automation
-│       ├── locale/               # Local development utilities
-│       └── modules/              # Reusable automation modules
-└── solution/                     # Fabric workspace items
+│       ├── feature_fabric_setup.py       # Infrastructure setup/teardown
+│       ├── feature_fabric_release.py     # Solution deployment
+│       ├── feature_fabric_*              # Feature management automation
+│       ├── locale/                       # Local development utilities
+│       └── modules/                      # Reusable automation modules
+└── solution/                             # Fabric workspace items
     ├── core/                     # Core infrastructure components
     ├── ingest/                   # Data ingestion pipelines
     ├── store/                    # Data storage (lakehouses)
@@ -120,36 +140,9 @@ Versions <1.0.0 do not support the `-f` switch and will cause automation scripts
     └── present/                  # Presentation layer (reports)
 ```
 
-### Deployment Options
 
-FabricOps provides multiple deployment strategies:
-
-#### Single-Stage Deployment
-- **Targeted environment deployment**
-- **Runtime environment selection**
-- **Quick hotfix capabilities**
-
-#### Multi-Stage Deployment
-- **Automated progression** through environments
-- **Quality gates** between stages
-
-#### Octopus Deployment
-- **Selective feature promotion**
-- **Branch-based deployment decisions**
-- **Advanced release orchestration**
-
-### Optional: Build Validation and Branch Policies
-
-It is strongly recommended to protect the `main` branch using branch policies.
-
-#### Recommended Settings
-- Minimum number of required approvers
-- Optional requirement for linked work items
-
-
-## Get Started
-
-### Basic set up
+## 2. Run FabricOps
+### 2.1 Basic run
 
 1. **Create your repository**
    ```bash
@@ -171,7 +164,7 @@ It is strongly recommended to protect the `main` branch using branch policies.
    - Configure environment-specific files (`infrastructure.dev.json`, etc.)
    - Update Git provider settings in environment files
 
-4. **Run platform setup**
+4. **Run setup for development & testing platform**
    ```bash
    # For Azure DevOps
    python automation/scripts/locale/locale_setup_azuredevops.py
@@ -180,14 +173,14 @@ It is strongly recommended to protect the `main` branch using branch policies.
    python automation/scripts/locale/locale_setup_github.py
    ```
 
-5. **Deploy infrastructure**
+5. **Run setup for data platform, authentication & security platform and automation platform**
    - Commit changes and create pull request
    - Run "Solution IaC – Setup" pipeline to provision Fabric infrastructure
 
-### Feature Development Workflow
+### 2.2 Feature Development Workflow
 FabricOps supports automated feature development and testing with dedicated workspaces for each artifact:
 
-6. **Feature branch**
+6. **Feature branch created by human or ai agent**
    ```bash
    # Feature branch naming triggers workspace creation
    git checkout -b "feature/orchestrate/new_pipeline"
@@ -211,22 +204,22 @@ FabricOps supports automated feature development and testing with dedicated work
    - Promotion through deployment pipeline
 
 #### BPA Validation Setup
+If BPA validation fails with severity 3 violations, the pull request will be blocked.
 
 ##### Azure DevOps
 1. Navigate to Branches
-2. Select Branch Policies  
-3. Under Build Validation:
+1. Select Branch Policies  
+1. Under Build Validation:
    - Add pipeline: PR – BPA Validation
    - Trigger: Automatic
    - Policy requirement: Required
    - Expiration: 12 hours
 
-If BPA validation fails with severity 3 violations, the pull request will be blocked.
-
 ##### GitHub
-For GitHub, BPA validation is already configured using a `pull_request` trigger targeting `main`. The configuration is defined in `pr-validation.yaml`.
+1. For GitHub, BPA validation is already configured using a `pull_request` trigger targeting `main`.
+1. The configuration is defined in `pr-validation.yaml`.
 
-### Advanced set up
+### 2.3 Advanced set up
 
 #### Workspace Orchestration
 - **Cross-workspace dependency management**
@@ -246,15 +239,15 @@ For GitHub, BPA validation is already configured using a `pull_request` trigger 
 - **Error handling and recovery**
 - **Audit trails and compliance**
 
-## Note
+## 3. Note
 On some systems (especially Windows), cloning or working with this repository may fail due to long file paths. If you encounter path length issues, run the following command before cloning:
 ```bash
 git config --global core.longpaths true
 ```
 
-## Additional Resources
+## 4. Additional Resources
 
-### Conference Materials and Presentations
+### 4.1 Conference Materials and Presentations
 For related slide decks, presentations, and session materials on Microsoft Fabric, Power BI, Automation, CI/CD, and DevOps best practices, visit:
 
 **[Session Archive Repository](https://github.com/gronnerup/SessionArchive)**
@@ -265,7 +258,7 @@ This repository contains presentation materials, demo scripts, and additional re
 - DevOps best practices for data platforms
 - Modern ways-of-working for analytics teams
 
-## Disclaimer
+## 5. Disclaimer
 
 **Use of this code is entirely at your own risk.**
 
@@ -274,11 +267,11 @@ This repository contains presentation materials, demo scripts, and additional re
 - Extensive testing in your environment is recommended before production use
 - Regular updates may be required to maintain compatibility with Fabric platform changes
 
-## Contributing
+## 6. Contributing
 
 FabricOps is continuously evolving to demonstrate the latest Microsoft Fabric capabilities and DevOps best practices. Contributions, feedback, and suggestions are welcome for improving the demonstration scenarios and automation capabilities.
 
-## License
+## 7. License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
