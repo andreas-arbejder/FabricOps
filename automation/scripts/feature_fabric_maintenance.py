@@ -5,7 +5,7 @@ import modules.misc_functions as misc
 default_branch_name = os.environ.get('GITHUB_REF_NAME') if os.environ.get('GITHUB_REF_NAME') else os.environ.get('BUILD_SOURCEBRANCH').removeprefix("refs/heads/") if os.environ.get('BUILD_SOURCEBRANCH') else None
 
 # Get arguments 
-parser = argparse.ArgumentParser(description="Fabric feature maintainance arguments")
+parser = argparse.ArgumentParser(description="Fabric feature maintenance arguments")
 parser.add_argument("--tenant_id", required=False, default=os.environ.get('TENANT_ID'), help="Azure Active Directory (Microsoft Entra ID) tenant ID used for authenticating with Fabric APIs. Defaults to the TENANT_ID environment variable.")
 parser.add_argument("--client_id", required=False, default=os.environ.get('CLIENT_ID'), help="Client ID of the Azure AD application registered for accessing Fabric APIs. Defaults to the CLIENT_ID environment variable.")
 parser.add_argument("--client_secret", required=False, default=os.environ.get('CLIENT_SECRET'), help="Client secret of the Azure AD application registered for accessing Fabric APIs. Defaults to the CLIENT_SECRET environment variable.")
@@ -59,7 +59,7 @@ fabcli.run_command("config set encryption_fallback_enabled true")
 fabcli.run_command(f"auth login -u {client_id} -p {client_secret} --tenant {tenant_id}")
 
 if action == "create":
-    misc.print_header(f"Setting up feature development workspaces")
+    misc.print_header(f"Setting up feature development & testing workspaces")
     for layer, layer_definition in layers.items():
             # Extract only the last part of the branch name after the last /
             feature_name_short = branch_name_trimmed.split("/")[-1]
@@ -149,9 +149,9 @@ if action == "create":
                         except:
                             misc.print_error(" ✖ Failed!")
             print ("")
-    misc.print_success(f"Feature development workspace setup completed!",bold = True)
+    misc.print_success(f"Completed setup of feature development & testing workspace(s)!",bold = True)
 elif action == "update": # Support workspace synchronization on commit for existing workspaces in GitHub scenario
-    misc.print_header(f"Synchronizing feature development workspaces")
+    misc.print_header(f"Synchronizing feature development & testing workspace(s)")
     for layer, layer_definition in layers.items():
             feature_name_short = branch_name_trimmed.split("/")[-1]
             workspace_name = feature_name.format(feature_name=feature_name_short, layer_name=layer)
@@ -169,9 +169,9 @@ elif action == "update": # Support workspace synchronization on commit for exist
                     misc.print_success(" ✔")
 
             print ("")
-    misc.print_success(f"Feature development workspace setup completed!",bold = True)
+    misc.print_success(f"Completed setup of feature development & testing workspace(s)!",bold = True)
 elif action == "delete":
-    misc.print_header(f"Remove feature development workspaces")
+    misc.print_header(f"Remove feature development & testing workspaces")
     
     branch_name_trimmed = branch_name.removeprefix("refs/heads/feature/").removeprefix("feature/")
     
@@ -186,7 +186,7 @@ elif action == "delete":
         else:
             misc.print_warning(f" ⚠ Workspace does not exist. Skipping deletion!")
 
-    misc.print_success(f"Removal of feature development workspaces completed!",bold = True)
+    misc.print_success(f"Completed removal of feature development & testing workspace(s)!",bold = True)
 else:
     misc.print_error(f"Unknown action '{action}'. Please use 'create', 'delete', or 'merge'.")
     exit(1)
